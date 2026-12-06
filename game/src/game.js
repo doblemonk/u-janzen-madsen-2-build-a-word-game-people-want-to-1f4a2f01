@@ -2,7 +2,7 @@
 // win. Every word reshapes the well, and a word that shares a letter with the previous
 // word scores double — the weave.
 import { MIN_WORD, TARGET_SCORE, TIMER_SECONDS, WEAVE_MULTIPLIER, lengthBonus, LETTER_POINTS } from './config.js';
-import { applyWord, canForm, createBoard, locateWord, validWord } from './board.js';
+import { applyWord, canForm, createBoard, ensurePlayable, locateWord, validWord } from './board.js';
 import { WORDS } from './words.js';
 
 export const SCREEN_TITLE = 'title';
@@ -116,6 +116,7 @@ export function submitWord(game) {
     : `"${word}" scores ${points}.`;
   game.feedbackKind = 'good';
   applyWord(game.board, positions);
+  ensurePlayable(game.board, dictionaryWords(), game.random);
   game.selection = [];
   return true;
 }

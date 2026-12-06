@@ -108,3 +108,17 @@ export function applyWord(board, positions) {
 export function validWord(word) {
   return isWord(word);
 }
+
+/**
+ * Guarantee the well never dead-ends: if no word of 3+ letters can be spelled from the
+ * letters on the board, re-deal the whole grid (up to 20 tries). A random deal almost
+ * always has a word, but a player must never be stuck with a board that has none.
+ */
+export function ensurePlayable(board, words, random) {
+  for (let attempt = 0; attempt < 20; attempt += 1) {
+    if (findWord(board, words, random, 3, 7) !== null) return;
+    for (let r = 0; r < GRID.rows; r += 1) {
+      for (let c = 0; c < GRID.cols; c += 1) board.grid[r][c] = board.deal();
+    }
+  }
+}
